@@ -1,0 +1,30 @@
+# Git and IDE
+.git
+.gitignore
+.vscode
+.idea
+*.md
+
+# Python
+__pycache__
+*.py[cod]
+*$py.class
+*.so
+.venv
+venv
+env
+.env
+.env.*
+!.env.example
+
+# Local uploads (mount at runtime)
+uploads/
+
+# Docker
+Dockerfile*
+docker-compose*
+.dockerignore
+
+# Misc
+*.log
+.DS_Store

@@ -1,0 +1,284 @@
+Perfect — below is a **READY-TO-PASTE, EXECUTION-GRADE PROMPT** optimized specifically for **Lovable**, **Cursor**, and **Builder-AI–style autonomous full-stack builders**.
+
+This prompt is structured to **force correct architecture, privacy logic, SEO behavior, and admin workflows**, not just UI generation.
+
+You can paste this **as-is**.
+
+---
+
+# 🚀 AUTONOMOUS FULL-STACK BUILD PROMPT
+
+**Platform Name:** CEDAT Startup Ecosystem & Community Platform
+**Organization:** CEDAT
+**Build Type:** Production-ready, SEO-optimized, privacy-first web platform
+**Events:** Free only (NO payment gateway)
+
+---
+
+## 🎯 PRIMARY OBJECTIVE
+
+Build a **world-class interactive ecosystem platform** for CEDAT that:
+
+* Showcases ecosystem events visually
+* Requires users to become **CEDAT Free Members** before registering for events
+* Creates **SEO-discoverable public profile cards** without exposing private data
+* Provides **one-click event registration** after profile creation
+* Has **no public member directory**
+* Gives organizers **strong admin controls (CSV, QR, management)**
+
+---
+
+## 🧠 NON-NEGOTIABLE RULES
+
+1. ❌ No payment gateway
+2. ❌ No public member directory
+3. ❌ No internal member search
+4. ✅ Public profiles exist as **standalone SEO pages only**
+5. ✅ Event registration is locked behind account creation
+6. ✅ Private data is never exposed publicly
+
+---
+
+## 🧱 MODULE-WISE BUILD INSTRUCTIONS
+
+---
+
+## 1️⃣ PUBLIC WEBSITE (SEO-FIRST)
+
+Create:
+
+* Home
+* Events
+* Community Gallery
+* Individual Event Pages
+* Public Member Profile Pages
+
+Design:
+
+* Modern startup ecosystem aesthetic
+* Clean typography, premium spacing
+* Subtle motion animations
+* Mobile-first, desktop-excellent
+
+---
+
+## 2️⃣ COMMUNITY EVENTS GALLERY
+
+Build a **high-impact media gallery**:
+
+Features:
+
+* Masonry + carousel layouts
+* Event-wise grouping
+* High-resolution images & short clips
+* Hover effects with metadata
+* Lazy loading
+* SEO alt tags
+
+Sections:
+
+* Featured Events
+* Recent Events
+* Community Highlights
+* Institutional Collaborations
+
+---
+
+## 3️⃣ EVENT REGISTRATION SYSTEM (FREE ONLY)
+
+### User Flow (STRICT)
+
+1. User clicks **Register**
+2. If not logged in → Redirect to **CEDAT Free Member Signup**
+3. After signup → Redirect back to event
+4. One-click register using profile data
+5. Generate unique QR code
+6. Email QR code
+7. Allow QR download from dashboard
+
+---
+
+## 4️⃣ CEDAT FREE MEMBER ACCOUNT SYSTEM
+
+### Required Fields (Dropdown-Driven)
+
+**Identity**
+
+* Full Name (required)
+* Email (required, login ID)
+* Password (required)
+* LinkedIn URL (required)
+
+**Community Role (required dropdown)**
+
+* Investor
+* Startup Founder
+* Institution
+* Government
+* Ecosystem Enabler
+* Aspiring Entrepreneur
+* Student
+
+**Functional Role (required dropdown)**
+
+* Tech
+* Marketing
+* Sales
+* Operations
+* Product
+* Strategy
+* Legal
+* Finance
+* Research
+* Other
+
+**Organization**
+
+* Company / Institution Name (required)
+* Designation (required)
+
+**Private Fields (optional, hidden)**
+
+* Phone number
+* About company
+* What they are building
+
+**Legal**
+
+* Terms & community agreement checkbox (required)
+
+---
+
+## 5️⃣ PROFILE SYSTEM (PUBLIC + PRIVATE SPLIT)
+
+### PRIVATE (User + Admin Only)
+
+* Phone number
+* About company
+* What they are building
+
+### PUBLIC PROFILE CARD (SEO PAGE)
+
+URL:
+
+```
+/member/firstname-lastname
+```
+
+Publicly visible fields ONLY:
+
+* Full Name
+* Company / Institution Name
+* Designation
+* Community Role
+* Functional Skills
+* LinkedIn profile link
+* “CEDAT Community Member” badge
+
+❌ Do NOT expose:
+
+* Email
+* Phone
+* Company description
+* Product details
+
+---
+
+## 6️⃣ CRITICAL PRIVACY LOGIC
+
+* No public member directory
+* No browsing members
+* No internal search
+* Logged-in users can only view **their own profile**
+* Other profiles accessible only via **direct URL or search engines**
+
+---
+
+## 7️⃣ PUBLIC PROFILE CTAs
+
+Every public profile page must include:
+
+* **Become a Free CEDAT Member**
+* **Explore CEDAT Events**
+
+---
+
+## 8️⃣ ADMIN DASHBOARD (INTERNAL ONLY)
+
+### Event Management
+
+* Create / edit / publish events
+* Upload images
+* View registrations
+* Download CSV of attendees
+* QR code verification
+* Attendance tracking
+
+### Member Management
+
+* View all members (admin only)
+* Role-based filters
+* CSV export
+* Privacy-aware access
+
+---
+
+## 9️⃣ TECHNICAL EXPECTATIONS
+
+* SEO schema for:
+
+  * Events
+  * Member profiles
+* Secure authentication (JWT/session)
+* Encrypted passwords
+* Role-based access control
+* Fast performance (Core Web Vitals compliant)
+* Clean API separation
+
+---
+
+## 🧪 QUALITY BAR
+
+Build this as if it will be used by:
+
+* Startup founders
+* Investors
+* Institutions
+* Government bodies
+
+UX must feel:
+
+* Credible
+* Exclusive
+* Trust-driven
+* Not like a social network
+
+---
+
+## 🏁 FINAL OUTPUT EXPECTED
+
+* Fully functional web app
+* Admin panel
+* User auth & profile system
+* Event registration with QR
+* SEO-discoverable public profile pages
+* Clean, scalable architecture
+
+---
+
+**IMPORTANT:**
+Do NOT simplify logic.
+Do NOT introduce social networking features.
+Do NOT expose private data.
+
+---
+
+If you want next, I can:
+
+* Convert this into **Cursor step-by-step coding tasks**
+* Generate **database schema + Prisma models**
+* Create **Next.js app router structure**
+* Write **API contracts**
+* Produce **UI wireframes**
+
+Just tell me.

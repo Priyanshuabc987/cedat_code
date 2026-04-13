@@ -1,0 +1,85 @@
+# CEDAT Application - Docker Compose for local dev / AWS ECS-style deployment
+# Run from: Application/  (so backend/ and frontend/ are sibling folders)
+#
+# Usage:
+#   docker compose up -d
+#   Frontend: http://localhost:5000   Backend API: http://localhost:8000
+#
+# For production: use env_file: .env and set strong secrets; use RDS for DB.
+
+services:
+  mysql:
+    image: mysql:8
+    container_name: cedat-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-changeme}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-cedat}
+      MYSQL_USER: ${MYSQL_USER:-cedat_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-cedat_password}
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: cedat-backend
+    ports:
+      - "8000:8000"
+    # For local dev, you can either:
+    #   (a) rely on backend/app/config.py defaults, OR
+    #   (b) create backend/.env from backend/.env.example with local values.
+    # If you need to override specific values just for Docker, uncomment below.
+    # environment:
+    #   DATABASE_URL: mysql+pymysql://${MYSQL_USER:-cedat_user}:${MYSQL_PASSWORD:-cedat_password}@mysql:3306/${MYSQL_DATABASE:-cedat}
+    #   FRONTEND_URL: ${FRONTEND_URL:-http://localhost:5000}
+    #   CORS_ORIGINS_STR: ${CORS_ORIGINS_STR:-http://localhost:5000,http://localhost:3000,http://127.0.0.1:5000}
+    #   SECRET_KEY: ${SECRET_KEY:-change-this-in-production}
+    #   ALGORITHM: HS256
+    #   ACCESS_TOKEN_EXPIRE_MINUTES: "1440"
+    #   UPLOAD_DIR: /app/uploads
+    volumes:
+      - ./backend/uploads:/app/uploads
+    # Optional: create backend/.env from backend/.env.example for local or staging secrets.
+    # For production (ECS/Lambda), prefer passing env vars via your cloud platform.
+    # env_file: ./backend/.env
+    depends_on:
+      mysql:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        # Empty base URL = same-origin; frontend server proxies /api to backend
+        VITE_API_URL: ""
+    container_name: cedat-frontend
+    ports:
+      - "5000:5000"
+    environment:
+      NODE_ENV: production
+      PORT: "5000"
+      BACKEND_URL: http://backend:8000
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  mysql_data:

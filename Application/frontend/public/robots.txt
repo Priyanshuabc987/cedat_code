@@ -1,0 +1,11 @@
+# CEDAT - Startup Ecosystem & Community Platform
+# https://cedat.in
+
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /login
+Disallow: /register
+
+Sitemap: https://cedat.in/sitemap.xml

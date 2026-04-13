@@ -1,0 +1,16 @@
+# Backend Dockerfile - AWS Lambda (container image)
+# Use this for Lambda deployment; use Dockerfile for Docker Compose / ECS
+FROM public.ecr.aws/lambda/python:3.11
+
+WORKDIR /var/task
+ENV PYTHONPATH=/var/task
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy the backend code so that the Python package "app"
+# lives directly under /var/task, matching the handler
+# module path "app.main.handler".
+COPY . .
+
+CMD ["app.main.handler"]
